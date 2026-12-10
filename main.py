@@ -12,6 +12,8 @@ SENTENCE = (
 
 
 def main() -> None:
+    if not 1 <= len(SENTENCE) <= 180:
+        raise ValueError("entry sentence must be 1-180 characters")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
